@@ -20,10 +20,17 @@ To utilize the mail editors templates we need to make sure the initial mechanism
 add_filter("wp_new_user_notification_email", "new_user_notification_email", 10, 2);
 public function new_user_notification_email( array $email, WP_User $user ): array {
 
-    $relay = new JUVO_MailEditor\Relay( "myTrigger", $myPlaceholders, $context );
-    $relay->sendMails();
+    // Check if mail editor is installed and active
+    if (function_exists("run_juvo_mail_editor")) {
+        $relay = new JUVO_MailEditor\Relay( "myTrigger", $myPlaceholders, $context );
+        $relay->sendMails();
 
-    return [];
+        return [];
+    }
+
+    // Else return default
+    return $email;
+
 }
 ```
 In this example we return an empty array because the filter `wp_new_user_notification_email` passes an array containing all the [wp_mail](https://developer.wordpress.org/reference/functions/wp_mail/) parameters. Some core functions add a filter for each parameter. In this case, you only need to hook in one and return an empty string. 
