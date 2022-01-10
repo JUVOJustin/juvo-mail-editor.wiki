@@ -20,11 +20,14 @@ To utilize the mail editors templates, we need to make sure the initial mechanis
 add_filter("wp_new_user_notification_email", "new_user_notification_email", 10, 2);
 public function new_user_notification_email( array $email, WP_User $user ): array {
 
-    // Trigger action to send mails for this secific trigger
-    do_action( "juvo_mail_editor_send", "myTrigger", [ "user" => $user ]);
+    // Check if mail editor is installed and active
+    if (function_exists("run_juvo_mail_editor")) {
+        do_action( "juvo_mail_editor_send", "myTrigger", [ "user" => $user ]);
+        return [];
+    }
 
-    // Return empty array
-    return [];
+    // Else return default
+    return $email;
 
 }
 ```
