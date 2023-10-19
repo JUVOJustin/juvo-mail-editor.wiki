@@ -13,13 +13,15 @@ registries `set(string $name, string $slug, string $mailHook = '')` method.
 ## Register the trigger
 
 To create a new trigger, you need to pass the "friendly name" and a unique slug as parameters. In this example, we are
-adding a trigger with the slug "*awesome_trigger_slug*".
+adding a trigger with the slug "*awesome_trigger_slug*". Make sure to register the triggers earliest on the `init` hook with a priority of 20.
 
 ```php
 add_action( 'init', function() {
-    JUVO_MailEditor\Trigger_Registry::getInstance()
-        ->set( "My Awesome Trigger", "awesome_trigger_slug", 'my_optional_mail_hook' );
-}, 20 );
+    if ( class_exists( "JUVO_MailEditor\\Trigger_Registry" ) ) {
+        JUVO_MailEditor\Trigger_Registry::getInstance()
+            ->set( "My Awesome Trigger", "awesome_trigger_slug", 'my_optional_mail_hook' );
+    }, 20 );
+}
 ```
 
 ## Providing context
