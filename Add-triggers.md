@@ -16,12 +16,12 @@ To create a new trigger, you need to pass the "friendly name" and a unique slug 
 adding a trigger with the slug "*awesome_trigger_slug*". Make sure to register the triggers earliest on the `init` hook with a priority of 20. The last parameter of the set method is optional, but strongly recommended if your email implementation follows the [best practice](https://github.com/JUVOJustin/juvo-mail-editor/wiki/Sending-process#best-practice-implementation). 
 
 ```php
-add_action( 'init', function() {
-    if ( class_exists( "JUVO_MailEditor\\Trigger_Registry" ) ) {
+add_action('init', function() {
+    if (class_exists("JUVO_MailEditor\\Trigger_Registry")) {
         JUVO_MailEditor\Trigger_Registry::getInstance()
-            ->set( "My Awesome Trigger", "awesome_trigger_slug", 'awesome_trigger_mail_hook' );
-    }, 20 );
-}
+            ->set("My Awesome Trigger", "awesome_trigger_slug", 'awesome_trigger_mail_hook');
+    }
+}, 20);
 ```
 ### 
 
